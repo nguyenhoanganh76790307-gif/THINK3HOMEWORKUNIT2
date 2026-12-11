@@ -74,7 +74,10 @@ table.t{border-collapse:separate;border-spacing:0 4px;width:100%}.t th{backgroun
 
 <script>
 const CFG={unit:2,title:'A Hard Life',mins:180,hook:'https://script.google.com/macros/s/AKfycbyB-XGKhFhyA0WLgH5RjBXw8nLY8M7tZL3RbSXNfRrS8yF4k6FpL9-QrFZZbEYOC02Daw/exec',audio:'audio/'};
-const KEY='think3_u'+CFG.unit;
+const VER='2026-12-11a'; // change this text every time you publish a new version
+const KEY='think3_u'+CFG.unit+'_'+VER;
+// Teacher testing: open the page with ?reset at the end of the link to wipe saved work on this browser
+try{if(/[?&]reset(=|&|$)/.test(location.search)){Object.keys(localStorage).filter(k=>k.indexOf('think3_u'+CFG.unit)===0).forEach(k=>localStorage.removeItem(k));history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 const M={};let cnt={};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function fld(s,ex){const id=ex+'.'+(cnt[ex]=(cnt[ex]||0)+1);
